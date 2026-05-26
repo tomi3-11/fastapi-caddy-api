@@ -11,31 +11,40 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
-      - api1
-      - api2
-      - api3
+      #- api1
+      #- api2
+      #- api3
+      - api_v1
+      - api_v2
 
 
-  api1:
+#  api1:
+#    build: .
+#    container_name: api1
+#
+#  api2:
+#    build: .
+#    container_name: api2
+#
+#  api3:
+#    build: .
+#    container_name: api3
+#
+#  api_blue:
+#    build: .
+#    container_name: api_blue
+#
+#  api_green:
+#    build: .
+#    container_name: api_green
+
+  api_v1:
     build: .
-    container_name: api1
+    container_name: api_v1
 
-  api2:
+  api_v2:
     build: .
-    container_name: api2
-
-  api3:
-    build: .
-    container_name: api3
-
-  api_blue:
-    build: .
-    container_name: api_blue
-
-  api_green:
-    build: .
-    container_name: api_green
-
+    container_name: api_v2
 
 volumes:
   caddy_data:
