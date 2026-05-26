@@ -1,18 +1,13 @@
 :80 {
     encode gzip zstd
 
-#    reverse_proxy api1:8000 api2:8000 api3:8000 {
-#        health_uri /health
-#        health_interval 10s
-#    }
 
     reverse_proxy {
-        to api_blue:8000
-        to api_blue:8000
+        to api_v1:8000
+        to api_v2:8000
 
-        lb_policy weighted_round_robin
+        lb_policy weighted_round_robin 90 10
 
-        lb_try_duration 5s
     }
 
 }
