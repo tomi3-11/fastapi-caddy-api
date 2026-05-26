@@ -28,6 +28,14 @@ services:
     build: .
     container_name: api3
 
+  api_blue:
+    build: .
+    container_name: api_blue
+
+  api_green:
+    build: .
+    container_name: api_green
+
 
 volumes:
   caddy_data:
